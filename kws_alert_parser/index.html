@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>KWS Human-Wildlife Conflict Alert Parser (COM 316 B8)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="aframe.min.js"></script>
+<script src="kb.js"></script><script src="NLPEngine.js"></script><script src="InferenceEngine.js"></script>
+<script src="components.js"></script><script src="app.js" defer></script>
+<style>
+ body{margin:0;font:13px system-ui,sans-serif}
+ #ui{position:fixed;left:8px;bottom:8px;width:440px;max-height:62vh;overflow:auto;background:#0b1620ee;color:#dfe;padding:10px;border-radius:8px;z-index:10}
+ #ui textarea,#ui input,#ui select{width:100%;box-sizing:border-box;background:#14283a;color:#fff;border:1px solid #356;border-radius:4px;padding:4px;margin:2px 0}
+ #ui button{background:#2a7;color:#fff;border:0;border-radius:4px;padding:5px 9px;margin:2px;cursor:pointer}
+ #log{font:11px monospace;white-space:pre-wrap;max-height:120px;overflow:auto;background:#06101a;padding:4px}
+ details{margin-top:6px} summary{cursor:pointer;color:#8cf} pre{font:10px monospace;white-space:pre-wrap;margin:2px}
+</style></head><body>
+<a-scene background="color:#87b9e8" renderer="antialias:true" vr-mode-ui="enabled:true">
+  <a-entity light="type:ambient;intensity:.7"></a-entity>
+  <a-entity light="type:directional;intensity:.9" position="-20 40 20"></a-entity>
+  <a-entity id="map" kws-map></a-entity><a-entity id="actors"></a-entity>
+  <a-entity id="rig" position="0 40 55"><a-entity camera look-controls wasd-controls="fly:true;acceleration:60" rotation="-35 0 0">
+    <!-- Diegetic XAI HUD (toggle with H) -->
+    <a-entity id="hud" xai-hud position="0 0 -1.6">
+      <a-plane position="-1.15 .1 0" width="1.1" height="1.2" color="#021" opacity=".78"></a-plane>
+      <a-text value="TOKENS / POS / NER" position="-1.68 .66 .01" width="1.1" color="#8f8" anchor="left"></a-text>
+      <a-entity id="hud-tokens" position="-1.68 .6 .01" text="value:Send an SMS...;width:1.05;wrapCount:46;color:#cfc;anchor:left;baseline:top;lineHeight:55"></a-entity>
+      <a-plane position="1.15 .1 0" width="1.1" height="1.2" color="#102" opacity=".78"></a-plane>
+      <a-text value="FIRED RULE CHAIN (CF)" position="0.62 .66 .01" width="1.1" color="#fc8" anchor="left"></a-text>
+      <a-entity id="hud-rules" position="0.62 .6 .01" text="value:;width:1.05;wrapCount:46;color:#fdb;anchor:left;baseline:top;lineHeight:55"></a-entity>
+      <a-plane position="0 -.72 0" width="2.6" height=".28" color="#200" opacity=".8"></a-plane>
+      <a-entity id="hud-dec" position="-1.25 -.62 .01" text="value:;width:2.5;wrapCount:90;color:#fff;anchor:left;baseline:top"></a-entity>
+    </a-entity></a-entity></a-entity>
+  <a-entity id="kiosk" position="0 3 6"><a-plane width="7" height="1.6" color="#012" position="0 3 0" billboard=""></a-plane>
+    <a-text id="kiosk-text" value="KWS SMS KIOSK - waiting" align="center" width="6.5" color="#6f6" position="0 3 .05" billboard=""></a-text></a-entity>
+</a-scene>
+<div id="ui">
+  <b>KWS SMS Console</b> <small>(H = toggle 3D HUD, WASD + drag = fly)</small>
+  <select id="preset"></select>
+  <textarea id="sms" rows="2" placeholder="Type or paste a ranger / scout SMS (English, Kiswahili, Sheng)"></textarea>
+  <button id="send">Send SMS</button><button id="mic">Voice</button><button id="clear">Reset</button>
+  <div id="log"></div>
+  <details><summary>Explain (text mirror of HUD)</summary><pre id="explain"></pre></details>
+  <details><summary>Live KB editor (viva)</summary>
+    Add lexicon term - category / canonical key / term|lang:
+    <input id="lx-cat" placeholder="species | injury | fence | crop | livestock | urgency ..." value="species">
+    <input id="lx-key" placeholder="canonical key (e.g. elephant)" value="elephant"><input id="lx-term" placeholder="term|lang (e.g. mdosi|sh)">
+    <button id="lx-add">Add term</button>
+    Change rule CF: <input id="ru-id" placeholder="Rule id e.g. D02"><input id="ru-cf" placeholder="new CF in [-1,1]"><button id="ru-set">Set CF</button>
+    <div>Rules in memory: <span id="rcount"></span> <button id="rules-show">List rules</button></div>
+    <pre id="rules-list"></pre>
+  </details>
+</div></body></html>

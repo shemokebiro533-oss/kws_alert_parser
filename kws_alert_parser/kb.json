@@ -1,0 +1,851 @@
+{
+ "meta": {
+  "name": "KWS Human-Wildlife Conflict KB",
+  "version": "1.0",
+  "cfRange": [
+   -1,
+   1
+  ],
+  "dispatchThreshold": 0.5
+ },
+ "lexicon": {
+  "species": {
+   "elephant": [
+    "elephant|en",
+    "elephants|en",
+    "jumbo|sh",
+    "ndovu|sw",
+    "tembo|sw"
+   ],
+   "lion": [
+    "lion|en",
+    "lions|en",
+    "lioness|en",
+    "simba|sw"
+   ],
+   "hyena": [
+    "hyena|en",
+    "hyenas|en",
+    "fisi|sw"
+   ],
+   "buffalo": [
+    "buffalo|en",
+    "buffaloes|en",
+    "buffalos|en",
+    "nyati|sw"
+   ]
+  },
+  "injury": [
+   "injured|en",
+   "hurt|en",
+   "injury|en",
+   "injuries|en",
+   "mauled|en",
+   "gored|en",
+   "trampled|en",
+   "bleeding|en",
+   "majeruhi|sw",
+   "ameumia|sw",
+   "amejeruhiwa|sw",
+   "wamejeruhiwa|sw",
+   "ameumizwa|sw",
+   "damu|sw",
+   "amechapwa|sh"
+  ],
+  "fatality": [
+   "dead|en",
+   "died|en",
+   "killed|en",
+   "death|en",
+   "fatal|en",
+   "amekufa|sw",
+   "ameuawa|sw",
+   "wameuawa|sw",
+   "mauti|sw",
+   "kufa|sw"
+  ],
+  "distress": [
+   "snare|en",
+   "trapped|en",
+   "poisoned|en",
+   "calf|en",
+   "orphan|en",
+   "wounded|en",
+   "sick|en",
+   "mtego|sw",
+   "ametegwa|sw",
+   "mgonjwa|sw"
+  ],
+  "crop": [
+   "crop|en",
+   "crops|en",
+   "maize|en",
+   "farm|en",
+   "raid|en",
+   "raiding|en",
+   "raided|en",
+   "shamba|sw",
+   "shambani|sw",
+   "mahindi|sw",
+   "mimea|sw",
+   "mazao|sw"
+  ],
+  "livestock": [
+   "goat|en",
+   "goats|en",
+   "cattle|en",
+   "cow|en",
+   "cows|en",
+   "sheep|en",
+   "livestock|en",
+   "ngombe|sw",
+   "mbuzi|sw",
+   "kondoo|sw",
+   "mifugo|sw"
+  ],
+  "fence": [
+   "fence|en",
+   "fences|en",
+   "breach|en",
+   "breached|en",
+   "broke|en",
+   "broken|en",
+   "uzio|sw",
+   "vunja|sw",
+   "vunjwa|sw"
+  ],
+  "night": [
+   "night|en",
+   "midnight|en",
+   "usiku|sw"
+  ],
+  "human": [
+   "person|en",
+   "people|en",
+   "man|en",
+   "woman|en",
+   "child|en",
+   "boy|en",
+   "girl|en",
+   "farmer|en",
+   "villager|en",
+   "scout|en",
+   "ranger|en",
+   "mtu|sw",
+   "watu|sw",
+   "mkulima|sw",
+   "mtoto|sw",
+   "mwanamke|sw",
+   "mwanamume|sw",
+   "mwanakijiji|sw",
+   "mzee|sw"
+  ],
+  "herd": [
+   "herd|en",
+   "pack|en",
+   "group|en",
+   "kundi|sw",
+   "kikundi|sw",
+   "mbogi|sh"
+  ],
+  "negator": [
+   "no|en",
+   "not|en",
+   "none|en",
+   "nobody|en",
+   "without|en",
+   "hakuna|sw",
+   "hamna|sw",
+   "bila|sw",
+   "sio|sw"
+  ],
+  "urgency": {
+   "urgent|en": 0.5,
+   "emergency|en": 0.6,
+   "asap|en": 0.5,
+   "immediately|en": 0.4,
+   "now|en": 0.3,
+   "help|en": 0.3,
+   "haraka|sw": 0.5,
+   "sasa|sw": 0.3,
+   "tafadhali|sw": 0.1,
+   "msaada|sw": 0.3,
+   "dharura|sw": 0.6,
+   "fasta|sh": 0.5
+  },
+  "numbers": {
+   "one|en": 1,
+   "two|en": 2,
+   "three|en": 3,
+   "four|en": 4,
+   "five|en": 5,
+   "six|en": 6,
+   "seven|en": 7,
+   "eight|en": 8,
+   "nine|en": 9,
+   "ten|en": 10,
+   "twelve|en": 12,
+   "fifteen|en": 15,
+   "twenty|en": 20,
+   "moja|sw": 1,
+   "mbili|sw": 2,
+   "tatu|sw": 3,
+   "nne|sw": 4,
+   "tano|sw": 5,
+   "sita|sw": 6,
+   "saba|sw": 7,
+   "nane|sw": 8,
+   "tisa|sw": 9,
+   "kumi|sw": 10
+  },
+  "stop_en": [
+   "the",
+   "a",
+   "an",
+   "at",
+   "in",
+   "on",
+   "of",
+   "to",
+   "and",
+   "is",
+   "are",
+   "was",
+   "were",
+   "by",
+   "near",
+   "from",
+   "with",
+   "for",
+   "has",
+   "have",
+   "this",
+   "that",
+   "gate",
+   "sector",
+   "please",
+   "some",
+   "into",
+   "there"
+  ],
+  "stop_sw": [
+   "na",
+   "ya",
+   "wa",
+   "la",
+   "kwa",
+   "katika",
+   "karibu",
+   "ni",
+   "za",
+   "geti"
+  ]
+ },
+ "sectors": [
+  {
+   "id": "mutara",
+   "name": "Mutara Gate",
+   "aliases": [
+    "mutara gate",
+    "mutara"
+   ],
+   "x": -30,
+   "z": -25,
+   "hotspot": true,
+   "region": "Laikipia"
+  },
+  {
+   "id": "olpejeta",
+   "name": "Ol Pejeta Gate",
+   "aliases": [
+    "ol pejeta gate",
+    "ol pejeta",
+    "olpejeta"
+   ],
+   "x": -10,
+   "z": -30,
+   "hotspot": false,
+   "region": "Laikipia"
+  },
+  {
+   "id": "rumuruti",
+   "name": "Rumuruti Sector",
+   "aliases": [
+    "rumuruti"
+   ],
+   "x": -36,
+   "z": -5,
+   "hotspot": false,
+   "region": "Laikipia"
+  },
+  {
+   "id": "naromoru",
+   "name": "Naro Moru Gate",
+   "aliases": [
+    "naro moru",
+    "naromoru"
+   ],
+   "x": 10,
+   "z": -15,
+   "hotspot": false,
+   "region": "Nyeri"
+  },
+  {
+   "id": "mweiga",
+   "name": "Mweiga Sector",
+   "aliases": [
+    "mweiga"
+   ],
+   "x": 26,
+   "z": -26,
+   "hotspot": true,
+   "region": "Nyeri"
+  },
+  {
+   "id": "sangare",
+   "name": "Sangare Gate",
+   "aliases": [
+    "sangare"
+   ],
+   "x": 34,
+   "z": -4,
+   "hotspot": false,
+   "region": "Nyeri"
+  },
+  {
+   "id": "mtitoandei",
+   "name": "Mtito Andei Gate",
+   "aliases": [
+    "mtito andei",
+    "mtito"
+   ],
+   "x": -26,
+   "z": 20,
+   "hotspot": true,
+   "region": "Tsavo"
+  },
+  {
+   "id": "kamboyo",
+   "name": "Kamboyo Gate",
+   "aliases": [
+    "kamboyo"
+   ],
+   "x": 2,
+   "z": 28,
+   "hotspot": false,
+   "region": "Tsavo"
+  },
+  {
+   "id": "lumo",
+   "name": "Lumo Sector",
+   "aliases": [
+    "lumo"
+   ],
+   "x": 30,
+   "z": 22,
+   "hotspot": false,
+   "region": "Tsavo"
+  }
+ ],
+ "map": {
+  "fence": [
+   [
+    -42,
+    -34
+   ],
+   [
+    -20,
+    -38
+   ],
+   [
+    8,
+    -36
+   ],
+   [
+    36,
+    -34
+   ],
+   [
+    42,
+    -10
+   ],
+   [
+    40,
+    12
+   ],
+   [
+    38,
+    30
+   ],
+   [
+    10,
+    36
+   ],
+   [
+    -18,
+    34
+   ],
+   [
+    -38,
+    30
+   ],
+   [
+    -44,
+    8
+   ],
+   [
+    -44,
+    -14
+   ]
+  ],
+  "outposts": [
+   {
+    "id": "hq",
+    "name": "KWS Ops HQ (Mweiga)",
+    "x": 18,
+    "z": -14
+   },
+   {
+    "id": "p1",
+    "name": "Laikipia Post",
+    "x": -22,
+    "z": -14
+   },
+   {
+    "id": "p2",
+    "name": "Tsavo Post",
+    "x": -12,
+    "z": 12
+   },
+   {
+    "id": "p3",
+    "name": "Lumo Post",
+    "x": 18,
+    "z": 12
+   }
+  ],
+  "bases": {
+   "AERIAL": {
+    "name": "Air Wing Strip",
+    "x": 0,
+    "z": 0
+   },
+   "MEDEVAC": {
+    "name": "Air Wing Strip",
+    "x": 4,
+    "z": -4
+   },
+   "VET": {
+    "name": "Vet Lab",
+    "x": -4,
+    "z": 4
+   },
+   "FENCE": {
+    "name": "Fence Depot",
+    "x": 8,
+    "z": 6
+   },
+   "LIAISON": {
+    "name": "Community Office",
+    "x": 0,
+    "z": -8
+   }
+  }
+ },
+ "rules": [
+  {
+   "id": "T01",
+   "name": "Elephant crop raid",
+   "if": [
+    "species_elephant",
+    "incident_crop"
+   ],
+   "then": "threat_medium",
+   "cf": 0.6,
+   "sal": 10
+  },
+  {
+   "id": "T02",
+   "name": "Large elephant herd",
+   "if": [
+    "species_elephant",
+    "herd_large>=0.5"
+   ],
+   "then": "threat_high",
+   "cf": 0.7,
+   "sal": 10
+  },
+  {
+   "id": "T03",
+   "name": "Lion attacks livestock",
+   "if": [
+    "species_lion",
+    "incident_livestock"
+   ],
+   "then": "threat_medium",
+   "cf": 0.6,
+   "sal": 10
+  },
+  {
+   "id": "T04",
+   "name": "Lion with human injury",
+   "if": [
+    "species_lion",
+    "injury"
+   ],
+   "then": "threat_critical",
+   "cf": 0.9,
+   "sal": 10
+  },
+  {
+   "id": "T05",
+   "name": "Hyena livestock loss",
+   "if": [
+    "species_hyena",
+    "incident_livestock"
+   ],
+   "then": "threat_low",
+   "cf": 0.5,
+   "sal": 10
+  },
+  {
+   "id": "T06",
+   "name": "Buffalo with human injury",
+   "if": [
+    "species_buffalo",
+    "injury"
+   ],
+   "then": "threat_critical",
+   "cf": 0.85,
+   "sal": 10
+  },
+  {
+   "id": "T07",
+   "name": "Elephant with human injury",
+   "if": [
+    "species_elephant",
+    "injury"
+   ],
+   "then": "threat_critical",
+   "cf": 0.95,
+   "sal": 10
+  },
+  {
+   "id": "T08",
+   "name": "Any human injury",
+   "if": [
+    "injury"
+   ],
+   "then": "threat_high",
+   "cf": 0.8,
+   "sal": 10
+  },
+  {
+   "id": "T09",
+   "name": "Large herd at fence",
+   "if": [
+    "incident_fence",
+    "herd_large>=0.5"
+   ],
+   "then": "threat_high",
+   "cf": 0.7,
+   "sal": 10
+  },
+  {
+   "id": "T10",
+   "name": "Urgent wording (fuzzy)",
+   "if": [
+    "urgency>=0.6"
+   ],
+   "then": "threat_high",
+   "cf": 0.5,
+   "sal": 10
+  },
+  {
+   "id": "T11",
+   "name": "Dangerous species at night",
+   "if": [
+    "night",
+    "species_dangerous"
+   ],
+   "then": "threat_high",
+   "cf": 0.6,
+   "sal": 10
+  },
+  {
+   "id": "T12",
+   "name": "Dangerous species in hotspot",
+   "if": [
+    "sector_hotspot",
+    "species_dangerous"
+   ],
+   "then": "threat_high",
+   "cf": 0.6,
+   "sal": 10
+  },
+  {
+   "id": "T13",
+   "name": "Injury explicitly negated",
+   "if": [
+    "injury_negated",
+    "!injury"
+   ],
+   "then": "threat_low",
+   "cf": 0.4,
+   "sal": 10
+  },
+  {
+   "id": "T14",
+   "name": "Large buffalo herd",
+   "if": [
+    "species_buffalo",
+    "herd_large>=0.5"
+   ],
+   "then": "threat_high",
+   "cf": 0.6,
+   "sal": 10
+  },
+  {
+   "id": "T15",
+   "name": "Human fatality",
+   "if": [
+    "fatality"
+   ],
+   "then": "threat_critical",
+   "cf": 0.95,
+   "sal": 10
+  },
+  {
+   "id": "T16",
+   "name": "Elephant fence breach",
+   "if": [
+    "incident_fence",
+    "species_elephant"
+   ],
+   "then": "threat_medium",
+   "cf": 0.6,
+   "sal": 10
+  },
+  {
+   "id": "D01",
+   "name": "Critical + injury: medevac",
+   "if": [
+    "threat_critical>=0.6",
+    "injury"
+   ],
+   "then": "dispatch_MEDEVAC",
+   "cf": 0.9,
+   "sal": 0
+  },
+  {
+   "id": "D02",
+   "name": "Critical: aerial support",
+   "if": [
+    "threat_critical>=0.6"
+   ],
+   "then": "dispatch_AERIAL",
+   "cf": 0.85,
+   "sal": 0
+  },
+  {
+   "id": "D03",
+   "name": "High threat elephant: rangers",
+   "if": [
+    "threat_high>=0.6",
+    "species_elephant"
+   ],
+   "then": "dispatch_RANGER",
+   "cf": 0.8,
+   "sal": 0
+  },
+  {
+   "id": "D04",
+   "name": "Fence breach: repair crew",
+   "if": [
+    "incident_fence"
+   ],
+   "then": "dispatch_FENCE",
+   "cf": 0.85,
+   "sal": 0
+  },
+  {
+   "id": "D05",
+   "name": "Elephant at fence: rangers",
+   "if": [
+    "incident_fence",
+    "species_elephant"
+   ],
+   "then": "dispatch_RANGER",
+   "cf": 0.7,
+   "sal": 0
+  },
+  {
+   "id": "D06",
+   "name": "Lion livestock: rangers",
+   "if": [
+    "species_lion",
+    "incident_livestock"
+   ],
+   "then": "dispatch_RANGER",
+   "cf": 0.75,
+   "sal": 0
+  },
+  {
+   "id": "D07",
+   "name": "Animal in distress: vet",
+   "if": [
+    "animal_distress"
+   ],
+   "then": "dispatch_VET",
+   "cf": 0.9,
+   "sal": 0
+  },
+  {
+   "id": "D08",
+   "name": "Crop raid no injury: liaison",
+   "if": [
+    "incident_crop",
+    "!injury"
+   ],
+   "then": "dispatch_LIAISON",
+   "cf": 0.7,
+   "sal": 0
+  },
+  {
+   "id": "D09",
+   "name": "Livestock loss: liaison",
+   "if": [
+    "incident_livestock"
+   ],
+   "then": "dispatch_LIAISON",
+   "cf": 0.6,
+   "sal": 0
+  },
+  {
+   "id": "D10",
+   "name": "Medium threat only: rangers",
+   "if": [
+    "threat_medium>=0.5",
+    "!threat_high"
+   ],
+   "then": "dispatch_RANGER",
+   "cf": 0.6,
+   "sal": 0
+  },
+  {
+   "id": "D11",
+   "name": "High threat at night: thermal air",
+   "if": [
+    "threat_high>=0.6",
+    "night"
+   ],
+   "then": "dispatch_AERIAL",
+   "cf": 0.6,
+   "sal": 0
+  },
+  {
+   "id": "D12",
+   "name": "Negated injury blocks medevac",
+   "if": [
+    "injury_negated",
+    "incident_crop"
+   ],
+   "then": "dispatch_MEDEVAC",
+   "cf": -0.7,
+   "sal": 0
+  },
+  {
+   "id": "D13",
+   "name": "Low threat blocks aerial",
+   "if": [
+    "!injury",
+    "!threat_high",
+    "!threat_critical"
+   ],
+   "then": "dispatch_AERIAL",
+   "cf": -0.5,
+   "sal": 0
+  },
+  {
+   "id": "D14",
+   "name": "Large herd in crops: aerial herding",
+   "if": [
+    "herd_large>=0.5",
+    "incident_crop"
+   ],
+   "then": "dispatch_AERIAL",
+   "cf": 0.5,
+   "sal": 0
+  },
+  {
+   "id": "D15",
+   "name": "Human injury: rangers escort",
+   "if": [
+    "injury"
+   ],
+   "then": "dispatch_RANGER",
+   "cf": 0.8,
+   "sal": 0
+  },
+  {
+   "id": "D16",
+   "name": "Duplicate: suppress rangers",
+   "if": [
+    "duplicate"
+   ],
+   "then": "dispatch_RANGER",
+   "cf": -0.95,
+   "sal": 5
+  },
+  {
+   "id": "D17",
+   "name": "Duplicate: suppress aerial",
+   "if": [
+    "duplicate"
+   ],
+   "then": "dispatch_AERIAL",
+   "cf": -0.95,
+   "sal": 5
+  },
+  {
+   "id": "D18",
+   "name": "Duplicate: suppress medevac",
+   "if": [
+    "duplicate"
+   ],
+   "then": "dispatch_MEDEVAC",
+   "cf": -0.95,
+   "sal": 5
+  },
+  {
+   "id": "D19",
+   "name": "Duplicate: suppress fence",
+   "if": [
+    "duplicate"
+   ],
+   "then": "dispatch_FENCE",
+   "cf": -0.95,
+   "sal": 5
+  },
+  {
+   "id": "D20",
+   "name": "Duplicate: suppress vet",
+   "if": [
+    "duplicate"
+   ],
+   "then": "dispatch_VET",
+   "cf": -0.95,
+   "sal": 5
+  },
+  {
+   "id": "D21",
+   "name": "Duplicate: suppress liaison",
+   "if": [
+    "duplicate"
+   ],
+   "then": "dispatch_LIAISON",
+   "cf": -0.95,
+   "sal": 5
+  }
+ ]
+}
